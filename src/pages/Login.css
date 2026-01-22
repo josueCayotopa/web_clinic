@@ -1,0 +1,158 @@
+/* Google Fonts Import - Usaremos Inter o Roboto si no están disponibles, pero aquí definimos estilos genéricos limpios */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary-gold: #FFC107;
+  /* Ajustaremos esto al dorado exacto del logo si es necesario */
+  --primary-gold-dark: #FFB300;
+  --text-grey: #4A4A4A;
+  --text-light-grey: #8C8C8C;
+  --bg-light: #F5F7FA;
+  --white: #FFFFFF;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --border-radius: 12px;
+  --error-color: #D32F2F;
+  --error-bg: #FFEBEE;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-grey);
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--white);
+  padding: 50px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 480px;
+  /* Aumentado a 480px */
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+.logo-section {
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  max-width: 150px;
+  /* Ajustar según tamaño real del logo */
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.login-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-grey);
+  font-weight: 500;
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.error-message {
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px solid #FFCDD2;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 1rem;
+  /* Label más grande */
+  color: var(--text-grey);
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 15px 18px;
+  /* Aumentado */
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  /* Aumentado */
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forgot-password {
+  font-size: 0.85rem;
+  color: var(--text-light-grey);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot-password:hover {
+  color: var(--primary-gold-dark);
+}
+
+.btn-login {
+  background-color: var(--primary-gold);
+  color: #fff;
+  /* O gris oscuro si el dorado es muy claro */
+  border: none;
+  padding: 14px;
+  border-radius: 50px;
+  /* Estilo píldora */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  box-shadow: 0 4px 6px rgba(255, 193, 7, 0.2);
+}
+
+.btn-login:hover {
+  background-color: var(--primary-gold-dark);
+  transform: translateY(-2px);
+}
+
+.btn-login:disabled {
+  background-color: #E0E0E0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
