@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://127.0.0.1:8000/api/v1'; // URL corregida según ApiDog
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/v1';
 
 const getConfig = () => {
     const token = localStorage.getItem('token');
@@ -45,10 +45,8 @@ const userService = {
     // Detalle de usuario
     getUser: async (id) => {
         try {
-            const response = await axios.get(`${API_URL}/users/detail`, {
-                params: { id },
-                ...getConfig()
-            });
+            // BACKEND REQUIERE POST con body { id }
+            const response = await axios.post(`${API_URL}/users/detail`, { id }, getConfig());
             return response.data;
         } catch (error) {
             console.error('Error fetching user detail:', error);
@@ -59,7 +57,8 @@ const userService = {
     // Actualizar usuario
     updateUser: async (userData) => {
         try {
-            const response = await axios.put(`${API_URL}/users/update`, userData, getConfig());
+            // BACKEND REQUIERE POST
+            const response = await axios.post(`${API_URL}/users/update`, userData, getConfig());
             return response.data;
         } catch (error) {
             console.error('Error updating user:', error);
@@ -70,7 +69,8 @@ const userService = {
     // Cambiar estado
     changeStatus: async (id) => {
         try {
-            const response = await axios.patch(`${API_URL}/users/change-status`, { id }, getConfig());
+            // BACKEND REQUIERE POST
+            const response = await axios.post(`${API_URL}/users/change-status`, { id }, getConfig());
             return response.data;
         } catch (error) {
             console.error('Error changing user status:', error);

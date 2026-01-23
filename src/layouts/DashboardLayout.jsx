@@ -5,9 +5,21 @@ import Header from '../components/dashboard/Header';
 import './DashboardLayout.css';
 
 const DashboardLayout = () => {
-    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 768);
     const token = localStorage.getItem('token');
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    let user = {};
+    try {
+        const storedUser = localStorage.getItem('user');
+        if (storedUser && storedUser !== "undefined") {
+            user = JSON.parse(storedUser);
+        }
+    } catch (e) {
+        console.error("Error parsing user from localStorage", e);
+        // Optional: clear bad data
+        // localStorage.removeItem('user'); 
+    }
+
     const navigate = useNavigate();
 
     // Protección básica de ruta: Si no hay token, al login.
@@ -25,8 +37,19 @@ const DashboardLayout = () => {
         navigate('/login');
     };
 
+    const closeSidebarMobile = () => {
+        if (window.innerWidth <= 768) {
+            setIsSidebarOpen(false);
+        }
+    };
+
     return (
         <div className={`dashboard-container ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+            {/* Overlay for mobile */}
+            {isSidebarOpen && (
+                <div className="sidebar-overlay" onClick={() => setIsSidebarOpen(false)}></div>
+            )}
+
             <Sidebar isOpen={isSidebarOpen} user={user} />
 
             <div className="main-content">

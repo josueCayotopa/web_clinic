@@ -16,7 +16,8 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/v1/auth/login', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/v1';
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -30,9 +31,9 @@ const Login = () => {
 
       const data = await response.json();
 
-      if (response.ok) {
-        // Asumimos que el API devuelve un token. Lo guardamos.
-        // Ajustaremos esto si la estructura de respuesta es diferente.
+      // CORRECCIÓN: El backend retorna HTTP 200 incluso si hay error de credenciales (status 401 en body).
+      // Verificamos si existe data.data o si el status lógico es de éxito.
+      if (response.ok && data.data) {
         const responseData = data.data; // Accedemos a la data real
         localStorage.setItem('token', responseData.token);
 
@@ -40,7 +41,7 @@ const Login = () => {
         const userToSave = {
           ...responseData.user,
           roles: responseData.roles,
-          rolName: responseData.roles[0]?.name || 'Usuario' // Para el Sidebar
+          rolName: responseData.roles && responseData.roles[0] ? responseData.roles[0].name : 'Usuario'
         };
 
         localStorage.setItem('user', JSON.stringify(userToSave));
@@ -48,11 +49,13 @@ const Login = () => {
         console.log('Login exitoso:', data);
         navigate('/dashboard'); // Redirigir al panel principal
       } else {
+        // Si no hay data.data, asumimos error (ej: status 401 message "Invalid credentials")
+        console.warn('Login fallido:', data);
         setError(data.message || 'Credenciales incorrectas. Inténtelo de nuevo.');
       }
     } catch (err) {
       console.error('Error de conexión:', err);
-      setError('Error al conectar con el servidor. Verifique su internet.');
+      setError('Error al conectar con el servidor. Verifique su internet o la URL.');
     } finally {
       setLoading(false);
     }
@@ -100,6 +103,16 @@ const Login = () => {
           <button type="submit" className="btn-login" disabled={loading}>
             {loading ? 'Ingresando...' : 'Ingresar'}
           </button>
+
+          <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.95rem' }}>
+            <span style={{ color: '#64748b' }}>¿No tienes una cuenta? </span>
+            <span
+              onClick={() => navigate('/register')}
+              style={{ color: '#0f172a', fontWeight: '600', cursor: 'pointer', textDecoration: 'underline' }}
+            >
+              Regístrate aquí
+            </span>
+          </div>
         </form>
       </div>
     </div>

@@ -240,6 +240,80 @@
 
 .content-wrapper {
     flex: 1;
-    padding: 30px;
-    overflow-y: auto;
-}
+
+    /* RESPONSIVE QUERIES */
+    @media (max-width: 768px) {
+        .dashboard-container {
+            position: relative;
+        }
+
+        .sidebar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            height: 100%;
+            transform: translateX(-100%);
+            /* Oculto por defecto en móvil */
+            width: 280px !important;
+            /* Ancho fijo en móvil */
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Cuando añadamos clase 'open' en móvil, se desliza */
+        .dashboard-container.sidebar-open .sidebar {
+            transform: translateX(0);
+        }
+
+        .dashboard-container.sidebar-closed .sidebar {
+            transform: translateX(-100%);
+            width: 0;
+        }
+
+        /* Main content ocupa todo siempre */
+        .main-content {
+            width: 100%;
+            margin-left: 0 !important;
+        }
+
+        .header-left {
+            gap: 10px;
+        }
+
+        .header-title {
+            font-size: 1rem;
+            display: none;
+            /* Ahorrar espacio en muy pequeños */
+        }
+
+        .content-wrapper {
+            padding: 15px;
+            /* Menos padding */
+        }
+
+        /* Overlay para cerrar al clickear fuera */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            display: none;
+        }
+
+        .dashboard-container.sidebar-open .sidebar-overlay {
+            display: block;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .sidebar {
+            width: 260px !important;
+        }
+
+        .header-right .user-name {
+            display: none;
+        }
+    }

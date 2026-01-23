@@ -1,36 +1,71 @@
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import Dashboard from './pages/Dashboard'; // Este será el "Home" del dashboard
-
+import Landing from './pages/Landing';
+import Dashboard from './pages/Dashboard';
 import Roles from './pages/Roles';
-import Users from './pages/Users'; // Importamos Users
-import Patients from './pages/Patients'; // Importamos Patients
+import Users from './pages/Users';
+import Patients from './pages/Patients';
 import Medicos from './pages/Medicos';
-import Appointments from './pages/Appointments'; // Importamos Citas
+import Atencion from './pages/Atencion';
+import Appointments from './pages/Appointments';
 import DashboardLayout from './layouts/DashboardLayout';
 import './App.css';
 
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null, errorInfo: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    this.setState({ error: error, errorInfo: errorInfo });
+    console.error("ErrorBoundary caught an error", error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: 20, color: 'red' }}>
+          <h2>Algo salió mal.</h2>
+          <details style={{ whiteSpace: 'pre-wrap' }}>
+            {this.state.error && this.state.error.toString()}
+            <br />
+            {this.state.errorInfo && this.state.errorInfo.componentStack}
+          </details>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        {/* Rutas Protegidas con Layout */}
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route index element={<Dashboard />} /> {/* /dashboard */}
-          {/* Aquí cargaremos las otras vistas: */}
-          <Route path="users" element={<Users />} /> {/* Ruta real de Users */}
-          <Route path="roles" element={<Roles />} /> {/* Ruta real de Roles */}
-          <Route path="patients" element={<Patients />} /> {/* Ruta Real de Pacientes */}
-          <Route path="medicos" element={<Medicos />} />
-          <Route path="appointments" element={<Appointments />} /> {/* Nueva ruta Citas */}
-        </Route>
-      </Routes>
-    </BrowserRouter>
+          {/* Rutas Protegidas con Layout */}
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="users" element={<Users />} />
+            <Route path="patients" element={<Patients />} />
+            <Route path="medicos" element={<Medicos />} />
+            <Route path="atencion" element={<Atencion />} />
+            <Route path="appointments" element={<Appointments />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

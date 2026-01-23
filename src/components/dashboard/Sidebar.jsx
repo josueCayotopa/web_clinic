@@ -8,25 +8,27 @@ const Sidebar = ({ isOpen, user }) => {
     const location = useLocation();
     const isActive = (path) => location.pathname === path;
 
-    const role = user?.rolName || 'Invitado';
+    // Normalizamos el rol a mayúsculas para evitar problemas de casing (Admin vs ADMIN)
+    const role = (user?.rolName || 'Invitado').toUpperCase();
 
     const menuItems = [
-        { path: '/dashboard', label: 'Inicio', icon: <Home size={22} />, roles: ['Administrador', 'Medico', 'Atencion'] },
+        { path: '/dashboard', label: 'Inicio', icon: <Home size={22} />, roles: ['ADMINISTRADOR', 'MEDICO', 'ATENCION', 'ADMIN'] },
 
-        { section: 'GESTIÓN', roles: ['Administrador', 'Atencion', 'Medico'] },
-        { path: '/dashboard/patients', label: 'Pacientes', icon: <Users size={22} />, roles: ['Administrador', 'Atencion'] },
-        { path: '/dashboard/appointments', label: 'Citas (Admisión)', icon: <Calendar size={22} />, roles: ['Administrador', 'Atencion'] },
-        { path: '/dashboard/appointments', label: 'Mis Citas', icon: <Calendar size={22} />, roles: ['Medico'] }, // Reusing path for now, logic might differ in component
-        { path: '/dashboard/medicos', label: 'Médicos', icon: <Stethoscope size={22} />, roles: ['Administrador'] },
+        { section: 'GESTIÓN', roles: ['ADMINISTRADOR', 'ATENCION', 'MEDICO', 'ADMIN'] },
+        { path: '/dashboard/patients', label: 'Pacientes', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN'] },
+        { path: '/dashboard/appointments', label: 'Atenciones', icon: <Calendar size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN'] },
+        { path: '/dashboard/appointments', label: 'Mis Atenciones', icon: <Calendar size={22} />, roles: ['MEDICO'] },
+        { path: '/dashboard/medicos', label: 'Médicos', icon: <Stethoscope size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
+        { path: '/dashboard/atencion', label: 'Atención al Cliente', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
 
-        { section: 'ADMINISTRACIÓN', roles: ['Administrador'] },
-        { path: '/dashboard/users', label: 'Usuarios', icon: <UserCog size={22} />, roles: ['Administrador'] },
-        { path: '/dashboard/roles', label: 'Roles', icon: <Shield size={22} />, roles: ['Administrador'] },
+        { section: 'ADMINISTRACIÓN', roles: ['ADMINISTRADOR', 'ADMIN'] },
+        { path: '/dashboard/users', label: 'Usuarios', icon: <UserCog size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
     ];
 
     const filteredMenuItems = menuItems.filter(item => {
-        if (!item.roles) return true; // Si no tiene roles definidos, todos lo ven (o nadie? Mejor default true)
-        return item.roles.includes(role);
+        if (!item.roles) return true;
+        // Comparamos todo en mayúsculas
+        return item.roles.map(r => r.toUpperCase()).includes(role);
     });
 
     return (
