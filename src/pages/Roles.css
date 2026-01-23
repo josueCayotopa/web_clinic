@@ -1,0 +1,114 @@
+/* Roles.css */
+
+.roles-container {
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: #333;
+    margin: 0;
+}
+
+.btn-create {
+    background-color: #FFC107;
+    /* Dorado */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(255, 193, 7, 0.2);
+}
+
+.btn-create:hover {
+    background-color: #FFB300;
+    transform: translateY(-2px);
+}
+
+/* Tabla Estilizada */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    /* Para el border-radius */
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table th {
+    background-color: #F9FAFB;
+    text-align: left;
+    padding: 18px 24px;
+    color: #6B7280;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.custom-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #374151;
+    font-size: 1rem;
+}
+
+.custom-table tr:hover {
+    background-color: #FFFDF5;
+    /* Fondo dorado muy suave al pasar mouse */
+}
+
+/* Badges de Estado */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background-color: #DEF7EC;
+    color: #03543F;
+}
+
+.status-badge.inactive {
+    background-color: #FDE8E8;
+    color: #9B1C1C;
+}
+
+/* Acciones */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: #F3F4F6;
+}
+
+.font-bold {
+    font-weight: 600;
+}

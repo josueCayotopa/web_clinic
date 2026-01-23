@@ -16,7 +16,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('https://decs.site.eliasculqui.com/ivan_service/public/api/auth/login', {
+      const response = await fetch('http://127.0.0.1:8000/api/v1/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -33,8 +33,17 @@ const Login = () => {
       if (response.ok) {
         // Asumimos que el API devuelve un token. Lo guardamos.
         // Ajustaremos esto si la estructura de respuesta es diferente.
-        localStorage.setItem('token', data.access_token || data.token);
-        localStorage.setItem('user', JSON.stringify(data.user || {}));
+        const responseData = data.data; // Accedemos a la data real
+        localStorage.setItem('token', responseData.token);
+
+        // Preparamos el usuario con sus roles
+        const userToSave = {
+          ...responseData.user,
+          roles: responseData.roles,
+          rolName: responseData.roles[0]?.name || 'Usuario' // Para el Sidebar
+        };
+
+        localStorage.setItem('user', JSON.stringify(userToSave));
 
         console.log('Login exitoso:', data);
         navigate('/dashboard'); // Redirigir al panel principal

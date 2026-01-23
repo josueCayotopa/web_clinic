@@ -35,7 +35,7 @@ const Register = () => {
         try {
             // NOTA: Según el código backend, la ruta 'users/create' está protegida por autenticación.
             // Si no tienes un usuario admin, esto podría fallar con 401 Unauthorized.
-            const response = await fetch('https://decs.site.eliasculqui.com/ivan_service/public/api/users/create', {
+            const response = await fetch('http://127.0.0.1:8000/api/v1/users/create', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

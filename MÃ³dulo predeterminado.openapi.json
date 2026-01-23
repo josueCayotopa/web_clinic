@@ -1,0 +1,2226 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Módulo predeterminado",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/api/v1/login": {
+      "post": {
+        "summary": "login",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "email": "admin@gmail.com",
+                "password": "admin123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/register": {
+      "post": {
+        "summary": "register",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "login",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "document_number": "75655963",
+                "password": "hola1234"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/logout": {
+      "post": {
+        "summary": "logout",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "404": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/detail-user": {
+      "post": {
+        "summary": "detail-user",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "document_type": {
+                          "type": "string"
+                        },
+                        "document_number": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "birthdate": {
+                          "type": "string"
+                        },
+                        "photo": {
+                          "type": "string"
+                        },
+                        "phone": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "position_id": {
+                          "type": "integer"
+                        },
+                        "start_period": {
+                          "type": "string"
+                        },
+                        "end_period": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "document_type",
+                        "document_number",
+                        "email",
+                        "birthdate",
+                        "photo",
+                        "phone",
+                        "address",
+                        "position_id",
+                        "start_period",
+                        "end_period",
+                        "status",
+                        "created_at",
+                        "updated_at"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/get-users": {
+      "post": {
+        "summary": "get-users",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "page": 1,
+                "search": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "document_type": {
+                            "type": "string"
+                          },
+                          "document_number": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "birthdate": {
+                            "type": "string"
+                          },
+                          "photo": {
+                            "type": "string"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "position_id": {
+                            "type": "integer"
+                          },
+                          "start_period": {
+                            "type": "string"
+                          },
+                          "end_period": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "integer"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "data_external": {
+                      "type": "object",
+                      "properties": {
+                        "total_result": {
+                          "type": "integer"
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "per_page": {
+                          "type": "integer"
+                        },
+                        "last_page": {
+                          "type": "integer"
+                        },
+                        "from": {
+                          "type": "integer"
+                        },
+                        "to": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "total_result",
+                        "page",
+                        "per_page",
+                        "last_page",
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "data",
+                    "data_external"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/create-user": {
+      "post": {
+        "summary": "create-user",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "name": "Eli Morales Rojas",
+                "document_type": "DNI",
+                "document_number": "75655960",
+                "password": "admin@123",
+                "email": "testing@gmail.com",
+                "birthdate": "2003-03-13",
+                "photo": "https://mockmind-api.uifaces.co/content/human/128.jpg",
+                "phone": "925984434",
+                "address": "Vituya-Chiliquin",
+                "position_id": 1,
+                "start_period": "2025-11-11",
+                "end_period": "2026-11-11",
+                "status": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/update-user": {
+      "post": {
+        "summary": "update-user",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 6,
+                "name": "Ana Garcia Chavez",
+                "document_type": "DNI",
+                "document_number": "45878985",
+                "password": "anagarcia123",
+                "email": "anagarcia@gmail.com",
+                "birthdate": "1990-11-11",
+                "photo": "https://mockmind-api.uifaces.co/content/human/128.jpg",
+                "phone": "989854586",
+                "address": "Vituya-Chiliquien",
+                "position_id": 1,
+                "start_period": "2025-11-11",
+                "end_period": "2026-11-11",
+                "status": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/change-password": {
+      "post": {
+        "summary": "change-password",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1,
+                "new_password": "hola1234"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/change-status-user": {
+      "post": {
+        "summary": "change-status-user",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/get-positions": {
+      "post": {
+        "summary": "get-positions",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "search": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/detail-position": {
+      "post": {
+        "summary": "detail-position",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/update-position": {
+      "post": {
+        "summary": "update-position",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1,
+                "name_position": "ADMIN",
+                "description": "Administrador del sistema",
+                "status": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/create-position": {
+      "post": {
+        "summary": "create-position",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "name_position": "Presidente",
+                "description": "Testing",
+                "status": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/change-status-position": {
+      "post": {
+        "summary": "change-status-position",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "500": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/add-measurement": {
+      "post": {
+        "summary": "add-measurement",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/get-measurements": {
+      "post": {
+        "summary": "get-measurements",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "auth-me",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "email": "demo@gmail.com",
+                "password": "12345678"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "logout",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/register": {
+      "post": {
+        "summary": "register",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "name": "ADMIN",
+                "email": "admin123@gmail.com",
+                "password": "admin123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "email"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "errors"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/user-info": {
+      "post": {
+        "summary": "user-info",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/user-update": {
+      "post": {
+        "summary": "user-info",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/services": {
+      "get": {
+        "summary": "get-services",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/laluz/services/get-specialties": {
+      "post": {
+        "summary": "get-especialties",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "page": 1,
+                "search": "ANATOMIA PATOLOGICA3"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/laluz/services/get-services": {
+      "post": {
+        "summary": "get-services",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "search": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "500": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/branches": {
+      "get": {
+        "summary": "get-branch",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "main": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_FAX": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "null"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "null"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "null"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              },
+                              "COD_IPRESS": {
+                                "type": "null"
+                              },
+                              "COD_UGIPRESS": {
+                                "type": "null"
+                              }
+                            },
+                            "required": [
+                              "COD_EMPRESA",
+                              "COD_SUCURSAL",
+                              "NOM_SUCURSAL",
+                              "NUM_TELEFONO",
+                              "NUM_FAX",
+                              "NUM_EMAIL",
+                              "FEC_INI_OPERACION",
+                              "COD_DEPARTAMENTO",
+                              "COD_PROVINCIA",
+                              "COD_DISTRITO",
+                              "DES_DIRECCION",
+                              "IND_BAJA",
+                              "FEC_BAJA",
+                              "IND_FAC_RAP",
+                              "IND_CAM_PRE",
+                              "IND_CONTROL_FECHA",
+                              "IND_CONTROL_ALMACEN",
+                              "COD_UBIGEO",
+                              "COD_IPRESS",
+                              "COD_UGIPRESS"
+                            ]
+                          }
+                        },
+                        "capullos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_FAX": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "null"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "null"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "null"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              }
+                            },
+                            "required": [
+                              "COD_EMPRESA",
+                              "COD_SUCURSAL",
+                              "NOM_SUCURSAL",
+                              "NUM_TELEFONO",
+                              "NUM_FAX",
+                              "NUM_EMAIL",
+                              "FEC_INI_OPERACION",
+                              "COD_DEPARTAMENTO",
+                              "COD_PROVINCIA",
+                              "COD_DISTRITO",
+                              "DES_DIRECCION",
+                              "IND_BAJA",
+                              "FEC_BAJA",
+                              "IND_FAC_RAP",
+                              "IND_CAM_PRE",
+                              "IND_CONTROL_FECHA",
+                              "IND_CONTROL_ALMACEN",
+                              "COD_UBIGEO"
+                            ]
+                          }
+                        },
+                        "jaen": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string"
+                              },
+                              "NUM_FAX": {
+                                "type": "string"
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string"
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "string"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "string"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "string"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "null"
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "null"
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              },
+                              "COD_IPRESS": {
+                                "type": "null"
+                              },
+                              "COD_UGIPRESS": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        },
+                        "brena": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string"
+                              },
+                              "NUM_FAX": {
+                                "type": "string"
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string"
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "null"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "null"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "null"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "null"
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "null"
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              },
+                              "COD_IPRESS": {
+                                "type": "null"
+                              },
+                              "COD_UGIPRESS": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        },
+                        "tacna": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string"
+                              },
+                              "NUM_FAX": {
+                                "type": "string"
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string"
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "string"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "string"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "string"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "null"
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "null"
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        },
+                        "etel": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_FAX": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "null"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "null"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "null"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              }
+                            },
+                            "required": [
+                              "COD_EMPRESA",
+                              "COD_SUCURSAL",
+                              "NOM_SUCURSAL",
+                              "NUM_TELEFONO",
+                              "NUM_FAX",
+                              "NUM_EMAIL",
+                              "FEC_INI_OPERACION",
+                              "COD_DEPARTAMENTO",
+                              "COD_PROVINCIA",
+                              "COD_DISTRITO",
+                              "DES_DIRECCION",
+                              "IND_BAJA",
+                              "FEC_BAJA",
+                              "IND_FAC_RAP",
+                              "IND_CAM_PRE",
+                              "IND_CONTROL_FECHA",
+                              "IND_CONTROL_ALMACEN",
+                              "COD_UBIGEO"
+                            ]
+                          }
+                        },
+                        "ioll": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_FAX": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "null"
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "null"
+                              },
+                              "COD_DISTRITO": {
+                                "type": "null"
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              },
+                              "COD_IPRESS": {
+                                "type": "string"
+                              },
+                              "COD_UGIPRESS": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "COD_EMPRESA",
+                              "COD_SUCURSAL",
+                              "NOM_SUCURSAL",
+                              "NUM_TELEFONO",
+                              "NUM_FAX",
+                              "NUM_EMAIL",
+                              "FEC_INI_OPERACION",
+                              "COD_DEPARTAMENTO",
+                              "COD_PROVINCIA",
+                              "COD_DISTRITO",
+                              "DES_DIRECCION",
+                              "IND_BAJA",
+                              "FEC_BAJA",
+                              "IND_FAC_RAP",
+                              "IND_CAM_PRE",
+                              "IND_CONTROL_FECHA",
+                              "IND_CONTROL_ALMACEN",
+                              "COD_UBIGEO",
+                              "COD_IPRESS",
+                              "COD_UGIPRESS"
+                            ]
+                          }
+                        },
+                        "seluce": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "COD_EMPRESA": {
+                                "type": "string"
+                              },
+                              "COD_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NOM_SUCURSAL": {
+                                "type": "string"
+                              },
+                              "NUM_TELEFONO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_FAX": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "NUM_EMAIL": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "FEC_INI_OPERACION": {
+                                "type": "string"
+                              },
+                              "COD_DEPARTAMENTO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_PROVINCIA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_DISTRITO": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "DES_DIRECCION": {
+                                "type": "string"
+                              },
+                              "IND_BAJA": {
+                                "type": "string"
+                              },
+                              "FEC_BAJA": {
+                                "type": "null"
+                              },
+                              "IND_FAC_RAP": {
+                                "type": "string"
+                              },
+                              "IND_CAM_PRE": {
+                                "type": "string"
+                              },
+                              "IND_CONTROL_FECHA": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "IND_CONTROL_ALMACEN": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "COD_UBIGEO": {
+                                "type": "null"
+                              }
+                            },
+                            "required": [
+                              "COD_EMPRESA",
+                              "COD_SUCURSAL",
+                              "NOM_SUCURSAL",
+                              "NUM_TELEFONO",
+                              "NUM_FAX",
+                              "NUM_EMAIL",
+                              "FEC_INI_OPERACION",
+                              "COD_DEPARTAMENTO",
+                              "COD_PROVINCIA",
+                              "COD_DISTRITO",
+                              "DES_DIRECCION",
+                              "IND_BAJA",
+                              "FEC_BAJA",
+                              "IND_FAC_RAP",
+                              "IND_CAM_PRE",
+                              "IND_CONTROL_FECHA",
+                              "IND_CONTROL_ALMACEN",
+                              "COD_UBIGEO"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "main",
+                        "capullos",
+                        "jaen",
+                        "brena",
+                        "tacna",
+                        "etel",
+                        "ioll",
+                        "seluce"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/roles": {
+      "get": {
+        "summary": "get-roles",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/permissions": {
+      "get": {
+        "summary": "get-permissions",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "logout",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/users": {
+      "post": {
+        "summary": "get-users",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "page": 1,
+                "search": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/users/detail": {
+      "post": {
+        "summary": "user-detail",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/users/change-status": {
+      "post": {
+        "summary": "user-change-status",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/users/create": {
+      "post": {
+        "summary": "create-user",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "name": "María García",
+                "email": "maria@email.com",
+                "username": "mariagarcia",
+                "phone": "912345678",
+                "password": "12345678",
+                "language": "es",
+                "timezone": "America/Lima",
+                "notifications_enabled": true,
+                "marketing_consent": true,
+                "status": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/users/update": {
+      "post": {
+        "summary": "update-users",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1,
+                "name": "Juan Pérez Actualizado",
+                "email": "demo@email.com",
+                "username": "12345678",
+                "phone": "999888777",
+                "language": "en",
+                "timezone": "America/New_York",
+                "notifications_enabled": false,
+                "marketing_consent": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/users/change-password": {
+      "post": {
+        "summary": "changePassword",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 1,
+                "new_password": "12345678"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/resource/get-roles": {
+      "post": {
+        "summary": "get-roles",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": [],
+  "security": []
+}

@@ -1,0 +1,174 @@
+/* Users.css - Reutiliza conceptos de Roles.css pero añade specificidades */
+
+.users-container {
+    padding: 20px;
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #6B7280;
+    font-weight: bold;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.role-tag {
+    background-color: #F3F4F6;
+    color: #374151;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    border: 1px solid #E5E7EB;
+}
+
+.text-muted {
+    color: #9CA3AF;
+    font-size: 0.9em;
+}
+
+.error-alert {
+    background-color: #FDE8E8;
+    color: #9B1C1C;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #FBD5D5;
+}
+
+.loading-state {
+    padding: 40px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 1.1rem;
+}
+
+/* Importamos estilos base de tabla si es necesario, o los repetimos para asegurar independencia */
+/* Copia de Roles.css para asegurar consistencia si Roles.css no carga globalmente */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: #333;
+    margin: 0;
+}
+
+.btn-create {
+    background-color: #FFC107;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(255, 193, 7, 0.2);
+    transition: 0.2s;
+}
+
+.btn-create:hover {
+    background-color: #FFB300;
+}
+
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    overflow-x: auto;
+    /* Para tablas anchas */
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.custom-table th {
+    background-color: #F9FAFB;
+    text-align: left;
+    padding: 18px 24px;
+    color: #6B7280;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.custom-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #374151;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+.custom-table tr:hover {
+    background-color: #FFFDF5;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background-color: #DEF7EC;
+    color: #03543F;
+}
+
+.status-badge.inactive {
+    background-color: #FDE8E8;
+    color: #9B1C1C;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    color: #6B7280;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background-color: #F3F4F6;
+    color: #374151;
+}
+
+.btn-icon.edit:hover {
+    color: #3B82F6;
+}
+
+.btn-icon.delete:hover {
+    color: #EF4444;
+}
+
+.font-bold {
+    font-weight: 600;
+}
