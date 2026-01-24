@@ -60,30 +60,8 @@ const Users = () => {
             // No seteamos error global para permitir trabajar con los usuarios
         }
 
-        // 3. HYDRATION: Cargar detalles para obtener roles reales
-        if (fetchedUsers.length > 0) {
-            try {
-                const hydratedUsers = await Promise.all(fetchedUsers.map(async (u) => {
-                    try {
-                        const detail = await userService.getUser(u.id);
-                        if (detail.status === 200 && detail.roles) {
-                            return {
-                                ...u,
-                                roles: detail.roles,
-                                rolName: detail.roles.map(r => r.name).join(', ')
-                            };
-                        }
-                        return u;
-                    } catch (e) {
-                        return u;
-                    }
-                }));
-                // Actualizar estado con usuarios que ya tienen roles
-                setUsers(hydratedUsers);
-            } catch (err) {
-                console.error("Error hydrating roles:", err);
-            }
-        }
+        // 3. HYDRATION: Ya no es necesario, el backend devuelve 'rolName'
+        // if (fetchedUsers.length > 0) { ... }
 
         setLoading(false);
     };

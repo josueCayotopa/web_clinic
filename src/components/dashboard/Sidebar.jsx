@@ -9,7 +9,12 @@ const Sidebar = ({ isOpen, user }) => {
     const isActive = (path) => location.pathname === path;
 
     // Normalizamos el rol a mayúsculas para evitar problemas de casing (Admin vs ADMIN)
-    const role = (user?.rolName || 'Invitado').toUpperCase();
+    let role = (user?.rolName || 'Invitado').toUpperCase();
+
+    // FALLBACK DE SEGURIDAD: Si es el correo admin, darle acceso total
+    if (user?.email === 'admin@gmail.com') {
+        role = 'ADMINISTRADOR';
+    }
 
     const menuItems = [
         { path: '/dashboard', label: 'Inicio', icon: <Home size={22} />, roles: ['ADMINISTRADOR', 'MEDICO', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
@@ -17,7 +22,8 @@ const Sidebar = ({ isOpen, user }) => {
         { section: 'GESTIÓN', roles: ['ADMINISTRADOR', 'ATENCION', 'MEDICO', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
         { path: '/dashboard/patients', label: 'Pacientes', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
         { path: '/dashboard/appointments', label: 'Atenciones', icon: <Calendar size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
-        { path: '/dashboard/appointments', label: 'Mis Atenciones', icon: <Calendar size={22} />, roles: ['MEDICO'] },
+
+        { path: '/dashboard/consultation', label: 'Consulta Médica', icon: <Stethoscope size={22} />, roles: ['ADMINISTRADOR', 'MEDICO', 'ADMIN'] },
         { path: '/dashboard/medicos', label: 'Médicos', icon: <Stethoscope size={22} />, roles: ['ADMINISTRADOR', 'ADMIN', 'ATENCION', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
         { path: '/dashboard/atencion', label: 'Atención al Cliente', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
 
@@ -59,7 +65,7 @@ const Sidebar = ({ isOpen, user }) => {
                 <div className="user-info-mini">
                     <p className="user-name">{user?.name || 'Usuario'}</p>
                     <p className="user-role-badge">
-                        {user?.rolName || 'Acceso Total'}
+                        {role}
                     </p>
                 </div>
             </div>

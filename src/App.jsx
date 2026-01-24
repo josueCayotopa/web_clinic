@@ -10,6 +10,7 @@ import Patients from './pages/Patients';
 import Medicos from './pages/Medicos';
 import Atencion from './pages/Atencion';
 import Appointments from './pages/Appointments';
+import MedicalConsultation from './pages/MedicalConsultation';
 import DashboardLayout from './layouts/DashboardLayout';
 import './App.css';
 
@@ -62,6 +63,7 @@ function App() {
             <Route path="medicos" element={<Medicos />} />
             <Route path="atencion" element={<Atencion />} />
             <Route path="appointments" element={<Appointments />} />
+            <Route path="consultation" element={<MedicalConsultation />} />
           </Route>
         </Routes>
       </BrowserRouter>

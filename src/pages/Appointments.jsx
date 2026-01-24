@@ -376,92 +376,126 @@ const Appointments = () => {
                     </div>
                 )}
             </div>
-            {/* --- CREATE MODAL --- */}
+            {/* --- CREATE MODAL (ADMISIÓN AMBULATORIA) --- */}
+            {/* --- CREATE MODAL (ADMISIÓN AMBULATORIA - MODERN) --- */}
             {showCreateModal && (
                 <div className="modal-overlay">
-                    <div className="modal-content" style={{ maxWidth: '700px' }}>
+                    <div className="modal-content">
                         <div className="modal-header">
-                            <h3>Nueva Atención (Admisión)</h3>
+                            <h3>Admisión Ambulatoria</h3>
                             <button className="btn-close" onClick={() => setShowCreateModal(false)}>
-                                <X size={20} />
+                                <X size={24} />
                             </button>
                         </div>
+
                         <form onSubmit={handleSubmitCreate} className="modal-form">
 
-                            {/* 1. SECCIÓN PACIENTE (ADMISIÓN) */}
+                            {/* GRUPO 1: DATOS ADMINISTRATIVOS */}
                             <div className="form-section">
-                                <h4 className="section-label">1. Datos del Paciente (Admisión)</h4>
-
-                                {!selectedPatient ? (
-                                    <div className="patient-search-box">
-                                        <label>Seleccionar Paciente</label>
-                                        <div className="input-with-icon">
-                                            <User size={16} />
-                                            <select
-                                                onChange={handlePatientDropdownChange}
-                                                defaultValue=""
-                                                className="full-width-select"
-                                                style={{ width: '100%', paddingLeft: '36px', height: '42px' }}
-                                            >
-                                                <option value="">-- Seleccione un paciente de la lista --</option>
-                                                {patientList.map(p => (
-                                                    <option key={p.id} value={p.id}>
-                                                        {p.nombres} {p.apellido_paterno} {p.apellido_materno} - DNI: {p.documento_identidad || p.numero_documento}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                        <div style={{ marginTop: 8 }}>
-                                            <small className="help-text">
-                                                ¿No está en la lista? <a href="/dashboard/patients" target="_blank" style={{ color: '#4F46E5', textDecoration: 'underline' }}>Registrar nuevo paciente</a> y luego vuelva a abrir esta ventana.
-                                            </small>
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <div className="selected-patient-card">
-                                        <div className="sp-info">
-                                            <div className="sp-name">
-                                                <User size={16} /> {selectedPatient.nombres} {selectedPatient.apellido_paterno}
-                                            </div>
-                                            <div className="sp-details">
-                                                <span className="badge-blue">Historia (DNI): {selectedPatient.documento_identidad || selectedPatient.numero_documento}</span>
-                                                <span className="badge-gray">Nº Expediente: {selectedPatient.numero_expediente || selectedPatient.antecedent_id || '---'}</span>
-                                            </div>
-                                        </div>
-                                        <button type="button" className="btn-icon delete" onClick={() => setSelectedPatient(null)} title="Cambiar Paciente">
-                                            <X size={18} />
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-
-                            <hr className="divider" />
-
-                            {/* 2. DATOS DE ATENCIÓN */}
-                            <div className="form-section">
-                                <h4 className="section-label">2. Detalles de la Atención</h4>
-                                <div className="form-grid">
-                                    <div className="form-group">
-                                        <label>Especialidad</label>
-                                        <select
-                                            name="specialty_id"
-                                            value={createForm.specialty_id}
-                                            onChange={handleCreateInputChange}
-                                            required
-                                        >
-                                            <option value="">Seleccione...</option>
-                                            {specialties.map(s => <option key={s.id} value={s.id}>{s.nombre || s.name}</option>)}
+                                <h4 className="section-label">Datos Generales</h4>
+                                <div className="form-grid-3">
+                                    <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                                        <label>Sucursal</label>
+                                        <select disabled style={{ background: '#F3F4F6' }}>
+                                            <option>Av. Arequipa 1148, Oftalmología (Principal)</option>
                                         </select>
                                     </div>
                                     <div className="form-group">
-                                        <label>Médico</label>
-                                        <select
-                                            name="doctor_id"
-                                            value={createForm.doctor_id}
-                                            onChange={handleCreateInputChange}
-                                            required
-                                        >
-                                            <option value="">Seleccione...</option>
+                                        <label>Fecha Atención</label>
+                                        <input type="date" name="date" value={createForm.date} onChange={handleCreateInputChange} />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Tipo Expediente</label>
+                                        <select><option>PSE</option></select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Tipo de Atención</label>
+                                        <select name="type" value={createForm.type} onChange={handleCreateInputChange}>
+                                            <option value="Consulta Externa">AMBULATORIA</option>
+                                            <option value="Emergencia">EMERGENCIA</option>
+                                            <option value="Procedimiento">PROCEDIMIENTO</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Tipo Paciente (Cobertura)</label>
+                                        <select name="coverage" value={createForm.coverage} onChange={handleCreateInputChange}>
+                                            <option value="Particular">PARTICULAR</option>
+                                            <option value="SIS">SIS</option>
+                                            <option value="EsSalud">ESSALUD</option>
+                                            <option value="Privado">PRIVADO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* GRUPO 2: PACIENTE */}
+                            <div className="form-section">
+                                <h4 className="section-label">Paciente</h4>
+                                <div className="form-grid-3">
+                                    <div className="form-group">
+                                        <label>Buscar por DNI</label>
+                                        <div style={{ display: 'flex', gap: '8px' }}>
+                                            <input
+                                                type="text"
+                                                value={patientSearch}
+                                                onChange={(e) => setPatientSearch(e.target.value)}
+                                                onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
+                                                placeholder="Documento..."
+                                                style={{ fontWeight: 'bold' }}
+                                            />
+                                            <button type="button" className="btn-search" onClick={async () => {
+                                                const term = patientSearch;
+                                                if (!term) return;
+                                                setSearchingPatients(true);
+                                                try {
+                                                    const res = await patientService.getPatients(1, term);
+                                                    const found = res.data?.data?.[0] || res.data?.[0]; // Handle paginated or list
+                                                    if (found) {
+                                                        setSelectedPatient(found);
+                                                    } else {
+                                                        Swal.fire('No encontrado', 'No se encontró paciente con ese DNI', 'info');
+                                                    }
+                                                } catch (e) { console.error(e); }
+                                                finally { setSearchingPatients(false); }
+                                            }}>
+                                                <Search size={16} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Apellido Paterno</label>
+                                        <input value={selectedPatient?.apellido_paterno || ''} readOnly />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Apellido Materno</label>
+                                        <input value={selectedPatient?.apellido_materno || ''} readOnly />
+                                    </div>
+                                    <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                                        <label>Nombres Completos</label>
+                                        <input value={selectedPatient?.nombres || ''} readOnly />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Parentesco</label>
+                                        <input value="TITULAR" readOnly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* GRUPO 3: MÉDICO */}
+                            <div className="form-section">
+                                <h4 className="section-label">Asignación Médica</h4>
+                                <div className="form-grid-3">
+                                    <div className="form-group">
+                                        <label>Especialidad</label>
+                                        <select name="specialty_id" value={createForm.specialty_id} onChange={handleCreateInputChange} required>
+                                            <option value="">-- Seleccione --</option>
+                                            {specialties.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Médico Tratante</label>
+                                        <select name="doctor_id" value={createForm.doctor_id} onChange={handleCreateInputChange} required>
+                                            <option value="">-- Seleccione --</option>
                                             {doctors
                                                 .filter(d => !createForm.specialty_id || (d.especialidad_id && d.especialidad_id == createForm.specialty_id) || !d.especialidad_id)
                                                 .map(d => (
@@ -471,63 +505,52 @@ const Appointments = () => {
                                         </select>
                                     </div>
                                     <div className="form-group">
-                                        <label>Fecha</label>
-                                        <input
-                                            type="date"
-                                            name="date"
-                                            value={createForm.date}
-                                            onChange={handleCreateInputChange}
-                                            required
-                                        />
+                                        <label>Hora de Cita</label>
+                                        <input type="time" name="time" value={createForm.time} onChange={handleCreateInputChange} />
                                     </div>
-                                    <div className="form-group">
-                                        <label>Hora</label>
-                                        <input
-                                            type="time"
-                                            name="time"
-                                            value={createForm.time}
-                                            onChange={handleCreateInputChange}
-                                            required
-                                        />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Tipo de Atención</label>
-                                        <select name="type" value={createForm.type} onChange={handleCreateInputChange}>
-                                            <option value="Consulta Externa">Consulta Externa</option>
-                                            <option value="Procedimiento">Procedimiento</option>
-                                            <option value="Emergencia">Emergencia</option>
-                                        </select>
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Cobertura</label>
-                                        <select name="coverage" value={createForm.coverage} onChange={handleCreateInputChange}>
-                                            <option value="Particular">Particular</option>
-                                            <option value="SIS">SIS</option>
-                                            <option value="EsSalud">EsSalud</option>
-                                            <option value="Privado">Privado</option>
-                                            <option value="Otro">Otro</option>
-                                        </select>
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Monto a Pagar (S/.)</label>
-                                        <input
-                                            type="number"
-                                            name="amount"
-                                            value={createForm.amount}
-                                            onChange={handleCreateInputChange}
-                                            placeholder="0.00"
-                                            min="0"
-                                            step="0.01"
-                                            required
-                                        />
-                                    </div>
+                                </div>
+                            </div>
+
+                            {/* GRUPO 4: SERVICIOS */}
+                            <div className="form-section">
+                                <h4 className="section-label">Servicios y Costos</h4>
+                                <div className="services-table-wrapper">
+                                    <table className="modern-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Tipo Cobertura</th>
+                                                <th>Descripción</th>
+                                                <th>Servicio</th>
+                                                <th>Copago</th>
+                                                <th>Importe Total (S/.)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>AMBULATORIA</td>
+                                                <td>CONSULTA MÉDICA</td>
+                                                <td>CONSULTAS</td>
+                                                <td>FIJO</td>
+                                                <td style={{ width: '150px' }}>
+                                                    <input
+                                                        type="number"
+                                                        name="amount"
+                                                        value={createForm.amount}
+                                                        onChange={handleCreateInputChange}
+                                                        placeholder="0.00"
+                                                        style={{ fontWeight: 'bold', color: '#4F46E5' }}
+                                                    />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
 
                             <div className="modal-footer">
                                 <button type="button" className="btn-cancel" onClick={() => setShowCreateModal(false)}>Cancelar</button>
                                 <button type="submit" className="btn-save" disabled={createLoading}>
-                                    {createLoading ? 'Generando...' : 'Generar Atención'}
+                                    {createLoading ? 'Procesando...' : 'Generar Admisión'}
                                 </button>
                             </div>
                         </form>

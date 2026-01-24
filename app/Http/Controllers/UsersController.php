@@ -66,11 +66,11 @@ class UsersController extends Controller
         $search = $request->input('search', '');
 
         // Count query
-        $countQuery = "SELECT COUNT(*) as total FROM users WHERE 1=1";
+        $countQuery = "SELECT COUNT(*) as total FROM users u WHERE 1=1";
         $params = [];
 
         if (!empty($search)) {
-            $countQuery .= " AND (name LIKE ? OR email LIKE ? OR username LIKE ? OR phone LIKE ?)";
+            $countQuery .= " AND (u.name LIKE ? OR u.email LIKE ? OR u.username LIKE ? OR u.phone LIKE ?)";
             $searchParam = "%{$search}%";
             $params = [$searchParam, $searchParam, $searchParam, $searchParam];
         }
@@ -80,13 +80,23 @@ class UsersController extends Controller
 
         // Data query
         $offset = ($page - 1) * $perPage;
-        $dataQuery = "SELECT * FROM users WHERE 1=1";
+        // Data query
+        $offset = ($page - 1) * $perPage;
+        $dataQuery = "
+            SELECT u.*, 
+            (SELECT GROUP_CONCAT(r.name SEPARATOR ', ') 
+             FROM roles_users ru 
+             JOIN roles r ON r.id = ru.id_role 
+             WHERE ru.id_user = u.id) as rolName
+            FROM users u 
+            WHERE 1=1
+        ";
 
         if (!empty($search)) {
-            $dataQuery .= " AND (name LIKE ? OR email LIKE ? OR username LIKE ? OR phone LIKE ?)";
+            $dataQuery .= " AND (u.name LIKE ? OR u.email LIKE ? OR u.username LIKE ? OR u.phone LIKE ?)";
         }
 
-        $dataQuery .= " ORDER BY id DESC LIMIT ? OFFSET ?";
+        $dataQuery .= " ORDER BY u.id DESC LIMIT ? OFFSET ?";
         $params[] = $perPage;
         $params[] = $offset;
 

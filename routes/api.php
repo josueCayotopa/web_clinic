@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AtencionController;
@@ -11,7 +12,10 @@ use App\Http\Controllers\ExamenLaboratorioController;
 use App\Http\Controllers\ConsultaExternaController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1')->group(function () {
+    Route::prefix('v1')->group(function () {
+        
+        // Resources (Roles, etc)
+        Route::post('/resource/get-roles', [App\Http\Controllers\ResourceController::class, 'getRoles']);
 
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login']);
@@ -20,7 +24,7 @@ Route::prefix('v1')->group(function () {
 
     Route::post('/users/create', [UsersController::class, 'createUser']);
 
-    Route::middleware('jwt')->group(function () {
+    Route::middleware('auth:api')->group(function () {
         // Auth
         Route::prefix('auth')->group(function () {
             Route::post('/me', [AuthController::class, 'me']);
