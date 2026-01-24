@@ -11,6 +11,7 @@ import Medicos from './pages/Medicos';
 import Atencion from './pages/Atencion';
 import Appointments from './pages/Appointments';
 import MedicalConsultation from './pages/MedicalConsultation';
+import MedicalRecord from './pages/MedicalRecord';
 import DashboardLayout from './layouts/DashboardLayout';
 import './App.css';
 
@@ -64,6 +65,7 @@ function App() {
             <Route path="atencion" element={<Atencion />} />
             <Route path="appointments" element={<Appointments />} />
             <Route path="consultation" element={<MedicalConsultation />} />
+            <Route path="consultation/:id" element={<MedicalRecord />} />
           </Route>
         </Routes>
       </BrowserRouter>

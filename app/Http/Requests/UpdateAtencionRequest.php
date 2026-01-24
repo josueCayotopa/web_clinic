@@ -52,6 +52,23 @@ class UpdateAtencionRequest extends FormRequest
             'motivo_consulta' => ['nullable', 'string'],
             'observaciones' => ['nullable', 'string'],
 
+            // Medical Details
+            'tiempo_enfermedad' => ['nullable', 'string'],
+            'funciones_biologicas' => ['nullable', 'string'],
+            'presion_arterial' => ['nullable', 'string'],
+            'frecuencia_cardiaca' => ['nullable', 'string'],
+            'frecuencia_respiratoria' => ['nullable', 'string'],
+            'temperatura' => ['nullable', 'numeric'],
+            'peso' => ['nullable', 'numeric'],
+            'talla' => ['nullable', 'numeric'],
+            'imc' => ['nullable', 'numeric'],
+            'examen_regional' => ['nullable', 'string'],
+            'diagnostico' => ['nullable', 'string'],
+            'cie10' => ['nullable', 'string'],
+            'tratamiento' => ['nullable', 'string'],
+            'examenes_auxiliares' => ['nullable', 'string'],
+            'proxima_cita' => ['nullable', 'date'],
+
             'monto_total' => ['nullable', 'numeric', 'min:0'],
             'monto_cobertura' => ['nullable', 'numeric', 'min:0'],
             'monto_copago' => ['nullable', 'numeric', 'min:0'],

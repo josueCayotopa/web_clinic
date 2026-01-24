@@ -38,7 +38,8 @@ const Users = () => {
 
         // 1. Cargar Usuarios (Prioridad)
         try {
-            const usersData = await userService.getUsers();
+            // Aumentamos el límite para ver a todos (Doctors + Admins + Staff)
+            const usersData = await userService.getUsers(1, '', 50);
             if (usersData.status === 200 && usersData.data) {
                 fetchedUsers = usersData.data;
                 // Mostrar datos iniciales mientras cargamos roles

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search, Calendar, Clock, User, FileText, ChevronRight, Activity, Stethoscope } from 'lucide-react';
 import Swal from 'sweetalert2';
 import appointmentService from '../services/appointmentService';
@@ -8,6 +9,7 @@ const MedicalConsultation = () => {
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filterDate, setFilterDate] = useState(new Date().toISOString().split('T')[0]);
+    const navigate = useNavigate(); // Hook for navigation
 
     useEffect(() => {
         fetchAppointments();
@@ -48,10 +50,8 @@ const MedicalConsultation = () => {
             cancelButtonText: 'Cancelar'
         }).then((result) => {
             if (result.isConfirmed) {
-                // Here we would navigate to the Clinical History / Consultation Form
-                // For now, we'll just show a success message or navigate to a placeholder
-                Swal.fire('Iniciando...', 'Abriendo Historia Clínica', 'success');
-                // navigation.navigate(`/dashboard/consultation/${appt.id}`);
+                // Navigate to the Clinical History / Consultation Form
+                navigate(`/dashboard/consultation/${appt.id}`);
             }
         });
     };

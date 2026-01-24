@@ -96,6 +96,14 @@ class UsersController extends Controller
             $dataQuery .= " AND (u.name LIKE ? OR u.email LIKE ? OR u.username LIKE ? OR u.phone LIKE ?)";
         }
 
+        // Exclude Pacientes
+        $dataQuery .= " AND NOT EXISTS (
+            SELECT 1 FROM roles_users ru_check 
+            JOIN roles r_check ON r_check.id = ru_check.id_role 
+            WHERE ru_check.id_user = u.id 
+            AND (r_check.name LIKE '%Paciente%' OR r_check.id = 3)
+        )";
+
         $dataQuery .= " ORDER BY u.id DESC LIMIT ? OFFSET ?";
         $params[] = $perPage;
         $params[] = $offset;

@@ -35,14 +35,22 @@ class AtencionService
             })->orWhere('numero_atencion', 'like', "%{$search}%");
         }
 
-        if (isset($filters['medico_id'])) {
+        if (isset($filters['medico_id']) && !empty($filters['medico_id'])) {
             $query->where('medico_id', $filters['medico_id']);
+        }
+
+        if (isset($filters['especialidad_id']) && !empty($filters['especialidad_id'])) {
+            $query->whereHas('medico', function($q) use ($filters) {
+                $q->where('especialidad_id', $filters['especialidad_id']);
+            });
         }
 
         if (isset($filters['fecha_desde']) && isset($filters['fecha_hasta'])) {
             $query->whereBetween('fecha_atencion', [$filters['fecha_desde'], $filters['fecha_hasta']]);
         } elseif (isset($filters['fecha_desde'])) {
             $query->whereDate('fecha_atencion', '>=', $filters['fecha_desde']);
+        } elseif (isset($filters['fecha'])) {
+            $query->whereDate('fecha_atencion', $filters['fecha']);
         }
 
         $sortField = $filters['sort_by'] ?? 'fecha_atencion';

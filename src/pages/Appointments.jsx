@@ -3,6 +3,7 @@ import { Search, Calendar as CalendarIcon, Filter, Clock, User, FileText, Chevro
 import Swal from 'sweetalert2';
 import appointmentService from '../services/appointmentService';
 import specialtyService from '../services/specialtyService';
+import medicoService from '../services/medicoService';
 import userService from '../services/userService';
 import patientService from '../services/patientService';
 import { X, CheckCircle, AlertCircle } from 'lucide-react'; // Add icons
@@ -11,6 +12,7 @@ import './Appointments.css';
 const Appointments = () => {
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
 
     // Filtros dinámicos
     const [specialties, setSpecialties] = useState([]);
@@ -68,31 +70,20 @@ const Appointments = () => {
                 setSpecialties(specResponse.data);
             }
 
-            // Load Doctors (Users with role Doctor) - Consistent with Medicos Module logic
-            const docResponse = await userService.getUsers(1, '', 100);
-            if (docResponse.status === 200 && docResponse.data) {
-                const rawUsers = docResponse.data;
-                // Hydrate roles same as Medicos.jsx
-                const hydratedUsers = await Promise.all(rawUsers.map(async (u) => {
-                    try {
-                        const detail = await userService.getUser(u.id);
-                        if (detail.status === 200 && detail.roles) {
-                            const roleNames = detail.roles.map(r => r.name).join(', ');
-                            return { ...u, roles: detail.roles, rolName: roleNames };
-                        }
-                        return u;
-                    } catch (e) { return u; }
-                }));
-
-                const validDoctors = hydratedUsers.filter(user => {
-                    const roles = user.roles || [];
-                    const hasRoleID = roles.some(r => r.id == 2);
-                    const hasRoleName = roles.some(r => r.name?.toLowerCase().includes('doctor') || r.name?.toLowerCase().includes('medico'));
-                    const hasRolNameStr = user.rolName?.toLowerCase().includes('doctor') || user.rolName?.toLowerCase().includes('medico');
-                    return hasRoleID || hasRoleName || hasRolNameStr;
-                });
-                setDoctors(validDoctors);
+            // Load Doctors (Optimized: Use Medicos table directly)
+            try {
+                const docResponse = await medicoService.getMedicos();
+                let medicosList = [];
+                if (docResponse.data || docResponse.success) {
+                    medicosList = docResponse.data?.data || docResponse.data || [];
+                } else if (Array.isArray(docResponse)) {
+                    medicosList = docResponse;
+                }
+                setDoctors(medicosList);
+            } catch (e) {
+                console.error("Error loading doctors", e);
             }
+
         } catch (error) {
             console.error('Error loading filters', error);
         }
@@ -362,7 +353,7 @@ const Appointments = () => {
                                     </div>
                                 </div>
                                 <div className="card-actions">
-                                    <button className="btn-action view">Ver Detalle</button>
+                                    <button className="btn-action view" onClick={() => setSelectedAppointment(appt)}>Ver Detalle</button>
                                     <div className={`status-pill ${appt.estado ? appt.estado.toLowerCase().replace(' ', '-') : 'pendiente'}`}>
                                         {appt.estado || 'Pendiente'}
                                     </div>
@@ -394,19 +385,9 @@ const Appointments = () => {
                             <div className="form-section">
                                 <h4 className="section-label">Datos Generales</h4>
                                 <div className="form-grid-3">
-                                    <div className="form-group" style={{ gridColumn: 'span 2' }}>
-                                        <label>Sucursal</label>
-                                        <select disabled style={{ background: '#F3F4F6' }}>
-                                            <option>Av. Arequipa 1148, Oftalmología (Principal)</option>
-                                        </select>
-                                    </div>
                                     <div className="form-group">
                                         <label>Fecha Atención</label>
                                         <input type="date" name="date" value={createForm.date} onChange={handleCreateInputChange} />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Tipo Expediente</label>
-                                        <select><option>PSE</option></select>
                                     </div>
                                     <div className="form-group">
                                         <label>Tipo de Atención</label>
@@ -499,7 +480,10 @@ const Appointments = () => {
                                             {doctors
                                                 .filter(d => !createForm.specialty_id || (d.especialidad_id && d.especialidad_id == createForm.specialty_id) || !d.especialidad_id)
                                                 .map(d => (
-                                                    <option key={d.id} value={d.id}>{d.user?.name || d.name || d.nombres_apellidos}</option>
+                                                    // Handle both User structure and Medicos structure
+                                                    <option key={d.id} value={d.id}>
+                                                        {d.nombre_completo || d.user?.name || d.name || 'Sin Nombre'}
+                                                    </option>
                                                 ))
                                             }
                                         </select>
@@ -527,10 +511,10 @@ const Appointments = () => {
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td>AMBULATORIA</td>
+                                                <td style={{ fontWeight: 'bold' }}>{createForm.coverage.toUpperCase()}</td>
                                                 <td>CONSULTA MÉDICA</td>
                                                 <td>CONSULTAS</td>
-                                                <td>FIJO</td>
+                                                <td>VAR.</td>
                                                 <td style={{ width: '150px' }}>
                                                     <input
                                                         type="number"
@@ -556,8 +540,77 @@ const Appointments = () => {
                         </form>
                     </div>
                 </div>
+
             )}
-        </div>
+
+            {/* --- DETAIL MODAL --- */}
+            {
+                selectedAppointment && (
+                    <div className="modal-overlay">
+                        <div className="modal-content" style={{ maxWidth: '500px' }}>
+                            <div className="modal-header">
+                                <h3>Detalle de Atención</h3>
+                                <button className="btn-close" onClick={() => setSelectedAppointment(null)}>
+                                    <X size={24} />
+                                </button>
+                            </div>
+                            <div className="modal-body" style={{ padding: '20px' }}>
+                                <div className="detail-row" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
+                                    <strong>Ticket:</strong>
+                                    <span>{selectedAppointment.numero_atencion || 'N/A'}</span>
+                                </div>
+                                <div className="detail-row" style={{ marginBottom: '15px' }}>
+                                    <div style={{ fontSize: '0.85rem', color: '#666' }}>PACIENTE</div>
+                                    <div style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>
+                                        {selectedAppointment.paciente?.nombres} {selectedAppointment.paciente?.apellido_paterno} {selectedAppointment.paciente?.apellido_materno}
+                                    </div>
+                                    <div>DNI: {selectedAppointment.paciente?.documento_identidad}</div>
+                                </div>
+                                <hr style={{ margin: '15px 0', border: 'none', borderTop: '1px solid #eee' }} />
+                                <div className="detail-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>FECHA</div>
+                                        <div>{formatDateHeader(selectedAppointment.fecha_atencion)}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>HORA</div>
+                                        <div>{selectedAppointment.hora_ingreso || selectedAppointment.hora_cita}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>MÉDICO</div>
+                                        <div>{selectedAppointment.medico?.user?.name || selectedAppointment.medico?.nombre_completo || 'Sin asignar'}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>ESPECIALIDAD</div>
+                                        <div>{selectedAppointment.medico?.especialidad?.nombre || 'General'}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>TIPO</div>
+                                        <div>{selectedAppointment.tipo_atencion}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '0.85rem', color: '#666' }}>COBERTURA</div>
+                                        <div>{selectedAppointment.tipo_cobertura || 'Particular'}</div>
+                                    </div>
+                                </div>
+                                <hr style={{ margin: '15px 0', border: 'none', borderTop: '1px solid #eee' }} />
+                                <div className="detail-total" style={{ textAlign: 'right', marginTop: '10px' }}>
+                                    <div style={{ fontSize: '0.9rem', color: '#666' }}>MONTO TOTAL</div>
+                                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#4F46E5' }}>
+                                        S/. {parseFloat(selectedAppointment.monto_total || 0).toFixed(2)}
+                                    </div>
+                                </div>
+                                <div className="detail-status" style={{ marginTop: '20px', textAlign: 'center' }}>
+                                    <span className={`status-pill ${selectedAppointment.estado ? selectedAppointment.estado.toLowerCase().replace(' ', '-') : 'pendiente'}`}>
+                                        {selectedAppointment.estado}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )
+            }
+        </div >
     );
 };
 

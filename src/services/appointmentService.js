@@ -49,6 +49,27 @@ const appointmentService = {
             console.error('Error creating appointment:', error);
             throw error;
         }
+    },
+
+    getAppointmentById: async (id) => {
+        try {
+            const response = await axios.post(`${API_URL}/atenciones/show`, { id }, getConfig());
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching appointment details:', error);
+            throw error;
+        }
+    },
+
+    // Update appointment / medical record
+    updateAppointment: async (id, data) => {
+        try {
+            const response = await axios.post(`${API_URL}/atenciones/update`, { id, ...data }, getConfig());
+            return response.data;
+        } catch (error) {
+            console.error('Error updating appointment:', error);
+            throw error;
+        }
     }
 };
 

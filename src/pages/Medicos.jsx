@@ -15,9 +15,14 @@ const Medicos = () => {
     const [loading, setLoading] = useState(false);
 
     // Form state
+    // Form state MATCHING StoreMedicoRequest
     const initialFormState = {
         id: null,
-        user_id: '',
+        // User Data
+        nombre_completo: '',
+        email: '',
+        password: '', // New doctors need password
+        // Medico Data
         especialidad_id: '',
         numero_colegiatura: '',
         rne: '',
@@ -40,35 +45,81 @@ const Medicos = () => {
     const fetchMedicos = async () => {
         setLoading(true);
         try {
-            // Restore: Fetch Users with role Doctor (so the list is not empty)
-            const response = await userService.getUsers(1, '', 100);
-            if (response.status === 200 && response.data) {
-                const rawUsers = response.data;
-                // Hydrate roles (copied from Users.jsx logic)
-                const hydratedUsers = await Promise.all(rawUsers.map(async (u) => {
-                    try {
-                        const detail = await userService.getUser(u.id);
-                        if (detail.status === 200 && detail.roles) {
-                            const roleNames = detail.roles.map(r => r.name).join(', ');
-                            return { ...u, roles: detail.roles, rolName: roleNames };
-                        }
-                        return u;
-                    } catch (e) {
-                        return u;
-                    }
-                }));
+            // 1. Get Official Medicos Records
+            // 1. Get Official Medicos Records
+            const medicoResponse = await medicoService.getMedicos();
+            let officialMedicos = [];
 
-                const doctors = hydratedUsers.filter(user => {
-                    const roles = user.roles || [];
-                    const hasRoleID = roles.some(r => r.id == 2);
-                    const hasRoleName = roles.some(r => r.name?.toLowerCase().includes('doctor') || r.name?.toLowerCase().includes('medico'));
-                    const hasRolNameStr = user.rolName?.toLowerCase().includes('doctor') || user.rolName?.toLowerCase().includes('medico');
-                    return hasRoleID || hasRoleName || hasRolNameStr;
-                });
-                setMedicos(doctors);
+            // Fix: Laravel Resource returns { data: [...] }, sometimes without 'success'
+            // We check if 'data' exists, or 'success' is true, or it's an array
+            if (medicoResponse.data || medicoResponse.success) {
+                officialMedicos = medicoResponse.data?.data || medicoResponse.data || [];
+            } else if (Array.isArray(medicoResponse)) {
+                officialMedicos = medicoResponse;
             } else {
-                setMedicos([]);
+                // DEBUG
+                console.warn("Respuesta inesperada Medicos:", medicoResponse);
             }
+
+            // 2. Get Users with Role Doctor (to find missing profiles)
+            // We use userService.getUsers() and filter locally because API might not support role filter directly yet
+            let potentialDoctors = [];
+            try {
+                const userResponse = await userService.getUsers(1, '', 100);
+                if (userResponse.data) {
+                    const allUsers = userResponse.data.data || userResponse.data;
+                    potentialDoctors = allUsers.filter(u => {
+                        // Check roles if populated
+                        if (u.roles && Array.isArray(u.roles)) {
+                            return u.roles.some(r => r.name === 'Doctor' || r.id === 2);
+                        }
+                        // Check virtual field if backend sends it
+                        if (u.rolName && (u.rolName.includes('Doctor') || u.rolName.includes('Medico'))) return true;
+                        return false;
+                    });
+                }
+            } catch (err) {
+                console.warn("Could not fetch users to cross-reference", err);
+            }
+
+            // 3. Merge: Create a map of UserID -> Medico
+            const medicoMap = new Map();
+            officialMedicos.forEach(m => {
+                if (m.user_id) medicoMap.set(m.user_id, m);
+            });
+
+            // 4. Build Final List
+            const mergedList = [];
+
+            // Add all official medicos first
+            officialMedicos.forEach(m => mergedList.push({
+                ...m,
+                source: 'medico_table',
+                displayName: m.user?.name || m.nombre_completo || 'Sin Nombre',
+                specialtyName: m.especialidad?.nombre || 'General',
+                email: m.user?.email || m.email,
+                phone: m.telefono || m.user?.phone || m.phone,
+                status: m.status
+            }));
+
+            // Add users who are NOT in the map
+            potentialDoctors.forEach(u => {
+                if (!medicoMap.has(u.id)) {
+                    mergedList.push({
+                        id: 'temp_' + u.id, // temporary ID
+                        real_user_id: u.id,
+                        source: 'user_table_only',
+                        displayName: u.name,
+                        specialtyName: '⚠️ Sin Ficha (Click para crear)',
+                        email: u.email,
+                        phone: u.phone,
+                        status: u.status
+                    });
+                }
+            });
+
+            setMedicos(mergedList);
+
         } catch (error) {
             console.error(error);
             Swal.fire('Error', 'No se pudieron cargar los médicos', 'error');
@@ -110,22 +161,37 @@ const Medicos = () => {
 
     const handleOpenModal = (medico = null) => {
         if (medico) {
-            setIsEditing(true);
-            setFormData({
-                id: medico.id,
-                user_id: medico.id, // Assuming medico is a user object here based on fetchMedicos logic
-                especialidad_id: medico.especialidad_id || '',
-                // Note: The fetchMedicos returns USERS. To get medico details (CMP, RNE) we might need to fetchMedicoByUserId if backend supports it.
-                // For now, allow basic edit or placeholder. 
-                // Since this is a simple CRUD request on user table mostly, we prepopulate what we have.
-                numero_colegiatura: medico.numero_colegiatura || '',
-                rne: medico.rne || '',
-                documento_identidad: medico.documento_identidad || '',
-                telefono: medico.phone || '', // User phone
-                direccion: medico.direccion || '',
-                fecha_nacimiento: medico.fecha_nacimiento || '',
-                genero: medico.genero || ''
-            });
+            // Check if it's a "User Only" record
+            if (medico.source === 'user_table_only') {
+                // Prepare form to CREATE a medico profile for this existing user
+                setIsEditing(false); // It's technically a create for the medico table
+                setFormData({
+                    ...initialFormState,
+                    user_id: medico.real_user_id, // We need to handle this in backend or modify form
+                    nombre_completo: medico.displayName,
+                    email: medico.email,
+                    telefono: medico.phone || '',
+                    // We lock these to avoid confusion
+                    is_existing_user: true
+                });
+                Swal.fire('Completar Perfil', 'Este usuario ya existe pero no tiene perfil médico. Complete los datos para activarlo.', 'info');
+            } else {
+                setIsEditing(true);
+                setFormData({
+                    id: medico.id,
+                    nombre_completo: medico.user?.name || medico.name || medico.displayName,
+                    email: medico.user?.email || medico.email || '',
+                    password: '',
+                    especialidad_id: medico.especialidad_id || '',
+                    numero_colegiatura: medico.numero_colegiatura || '',
+                    rne: medico.rne || '',
+                    documento_identidad: medico.documento_identidad || '',
+                    telefono: medico.telefono || medico.phone || '',
+                    direccion: medico.direccion || '',
+                    fecha_nacimiento: medico.fecha_nacimiento ? medico.fecha_nacimiento.split('T')[0] : '',
+                    genero: medico.genero || ''
+                });
+            }
         } else {
             setIsEditing(false);
             setFormData(initialFormState);
@@ -258,7 +324,7 @@ const Medicos = () => {
                         <thead>
                             <tr>
                                 <th>Nombre</th>
-                                <th>Rol</th>
+                                <th>Especialidad</th>
                                 <th>Email</th>
                                 <th>Teléfono</th>
                                 <th>Estado</th>
@@ -268,14 +334,14 @@ const Medicos = () => {
                         <tbody>
                             {medicos.length > 0 ? medicos.map((medico) => (
                                 <tr key={medico.id}>
-                                    <td className="font-bold">{medico.user?.name || medico.name || medico.nombres_apellidos}</td>
+                                    <td className="font-bold">{medico.displayName}</td>
                                     <td>
                                         <span className="role-tag" style={{ background: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE' }}>
-                                            {medico.especialidad?.nombre || 'General'}
+                                            {medico.specialtyName}
                                         </span>
                                     </td>
-                                    <td>{medico.user?.email || medico.email}</td>
-                                    <td>{medico.telefono || medico.phone || '-'}</td>
+                                    <td>{medico.email}</td>
+                                    <td>{medico.phone || '-'}</td>
                                     <td>
                                         <span className={`status-badge ${medico.status == 1 ? 'active' : 'inactive'}`}>
                                             {medico.status == 1 ? 'Activo' : 'Inactivo'}
@@ -316,13 +382,16 @@ const Medicos = () => {
                         <form onSubmit={handleSubmit} className="modal-form">
                             <div className="form-grid">
                                 <div className="form-group full-width" style={{ gridColumn: 'span 2' }}>
-                                    <label>Usuario del Sistema *</label>
-                                    <select name="user_id" value={formData.user_id} onChange={handleChange} disabled={isEditing}>
-                                        <option value="">Seleccione Usuario...</option>
-                                        {usersList.map(u => (
-                                            <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
-                                        ))}
-                                    </select>
+                                    <label>Nombre Completo *</label>
+                                    <input name="nombre_completo" value={formData.nombre_completo} onChange={handleChange} required />
+                                </div>
+                                <div className="form-group">
+                                    <label>Email *</label>
+                                    <input type="email" name="email" value={formData.email} onChange={handleChange} required disabled={isEditing} />
+                                </div>
+                                <div className="form-group">
+                                    <label>Contraseña {isEditing && '(Dejar vacío para no cambiar)'}</label>
+                                    <input type="password" name="password" value={formData.password} onChange={handleChange} required={!isEditing} />
                                 </div>
                                 <div className="form-group">
                                     <label>Especialidad</label>

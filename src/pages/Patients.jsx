@@ -30,14 +30,10 @@ const Patients = () => {
             const response = await patientService.getPatients(1, search, 10, activeFilters);
             console.log("Respuesta API Pacientes:", response);
 
-            if (response.success && response.data) {
-                if (response.data.data) {
-                    setPatients(response.data.data);
-                } else if (Array.isArray(response.data)) {
-                    setPatients(response.data);
-                } else {
-                    setPatients([]);
-                }
+            if (response.data || response.success) {
+                // Handle Pagination (response.data.data) or Collection (response.data)
+                const list = response.data?.data || response.data || [];
+                setPatients(Array.isArray(list) ? list : []);
             } else {
                 setPatients([]);
             }
@@ -73,7 +69,7 @@ const Patients = () => {
 
     const [formData, setFormData] = useState({
         nombres: '', apellido_paterno: '', apellido_materno: '', tipo_documento: 'DNI',
-        numero_documento: '', fecha_nacimiento: '', genero: '', grupo_sanguineo: '',
+        documento_identidad: '', fecha_nacimiento: '', genero: '', grupo_sanguineo: '',
         telefono: '', celular: '', email: '', direccion: '', departamento: '',
         provincia: '', distrito: '', lugar_nacimiento: '', ocupacion: '',
         tipo_seguro: 'Particular', numero_seguro: '', alergias: '', antecedentes_personales: ''
@@ -95,7 +91,7 @@ const Patients = () => {
                 apellido_paterno: patient.apellido_paterno || '',
                 apellido_materno: patient.apellido_materno || '',
                 tipo_documento: patient.tipo_documento || 'DNI',
-                numero_documento: patient.numero_documento || '',
+                documento_identidad: patient.documento_identidad || patient.numero_documento || '',
                 fecha_nacimiento: patient.fecha_nacimiento ? patient.fecha_nacimiento.split('T')[0] : '',
                 genero: patient.genero || '',
                 grupo_sanguineo: patient.grupo_sanguineo || '',
@@ -118,7 +114,7 @@ const Patients = () => {
             setSelectedId(null);
             setFormData({
                 nombres: '', apellido_paterno: '', apellido_materno: '', tipo_documento: 'DNI',
-                numero_documento: '', fecha_nacimiento: '', genero: '', grupo_sanguineo: '',
+                documento_identidad: '', fecha_nacimiento: '', genero: '', grupo_sanguineo: '',
                 telefono: '', celular: '', email: '', direccion: '', departamento: '',
                 provincia: '', distrito: '', lugar_nacimiento: '', ocupacion: '',
                 tipo_seguro: 'Particular', numero_seguro: '', alergias: '', antecedentes_personales: ''
@@ -131,8 +127,8 @@ const Patients = () => {
         e.preventDefault();
 
         // Basic validation
-        if (!formData.nombres || !formData.numero_documento) {
-            Swal.fire('Atención', 'Nombres y Documento son obligatorios', 'warning');
+        if (!formData.nombres || !formData.documento_identidad) {
+            Swal.fire('Atención', 'Nombres y Documento de Identidad son obligatorios', 'warning');
             return;
         }
 
@@ -420,7 +416,7 @@ const Patients = () => {
                                                 </div>
                                                 <div className="form-group">
                                                     <label>N° Documento *</label>
-                                                    <input name="numero_documento" value={formData.numero_documento} onChange={handleChange} required />
+                                                    <input name="documento_identidad" value={formData.documento_identidad} onChange={handleChange} required />
                                                 </div>
                                                 <div className="form-group">
                                                     <label>Fecha Nacimiento</label>
