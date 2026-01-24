@@ -38,6 +38,17 @@ const specialtyService = {
             console.error('Error fetching active specialties:', error);
             throw error;
         }
+    },
+
+    // Create new specialty
+    createSpecialty: async (data) => {
+        try {
+            const response = await axios.post(`${API_URL}/especialidades`, data, getConfig());
+            return response.data;
+        } catch (error) {
+            console.error('Error creating specialty:', error);
+            throw error;
+        }
     }
 };
 

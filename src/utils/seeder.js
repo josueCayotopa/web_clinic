@@ -2,93 +2,22 @@ import patientService from '../services/patientService';
 import appointmentService from '../services/appointmentService';
 import medicoService from '../services/medicoService';
 
-const firstNames = ['Juan', 'María', 'Pedro', 'Ana', 'Luis', 'Carmen', 'José', 'Laura', 'Carlos', 'Sofía'];
+const maleNames = ['Juan', 'Pedro', 'Luis', 'José', 'Carlos', 'Miguel', 'David', 'Jorge', 'Fernando', 'Ricardo'];
+const femaleNames = ['María', 'Ana', 'Carmen', 'Laura', 'Sofía', 'Lucía', 'Elena', 'Patricia', 'Isabel', 'Paula'];
 const lastNames = ['Pérez', 'García', 'López', 'Rodríguez', 'González', 'Martínez', 'Sánchez', 'Ramírez', 'Torres', 'Flores'];
 
 const getRandomElement = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min) + min);
 
-// Helper to get Doctors (or create one if missing)
-const getDoctors = async () => {
-    try {
-        console.log("Buscando médicos registrados...");
-        const medicosResponse = await medicoService.getMedicos();
-        let ids = [];
-
-        if (medicosResponse && Array.isArray(medicosResponse)) {
-            ids = medicosResponse.map(m => m.id);
-        } else if (medicosResponse && medicosResponse.data && Array.isArray(medicosResponse.data)) {
-            ids = medicosResponse.data.map(m => m.id);
-        }
-
-        if (ids.length > 0) {
-            console.log(`Se encontraron ${ids.length} médicos existentes.`);
-            return ids;
-        }
-
-        console.log("No se encontraron médicos. CREANDO UNO AUTOMÁTICAMENTE...");
-
-        // Si llegamos aquí, NO hay médicos. Creamos uno desde cero para asegurar que funcione.
-        const userService = (await import('../services/userService')).default;
-
-        // 1. Crear Usuario Doctor
-        const userPayload = {
-            name: 'Dr. Automático',
-            email: `auto_doc_${Date.now()}@test.com`,
-            username: `autodoc_${Date.now()}`,
-            password: 'password123',
-            phone: '999000111',
-            roles: [2] // ID 2 = Doctor
-        };
-
-        const userResp = await userService.createUser(userPayload);
-        let userId = null;
-        let userDoc = getRandomInt(10000000, 99999999).toString();
-
-        if (userResp && userResp.user && userResp.user.id) {
-            userId = userResp.user.id;
-        } else if (userResp && userResp.data && userResp.data.id) {
-            userId = userResp.data.id;
-        } else if (userResp && userResp.id) {
-            userId = userResp.id;
-        }
-
-        if (userId) {
-            // 2. Registrar en tabla 'medicos'
-            const medicoPayload = {
-                user_id: userId,
-                especialidad_id: 1, // General
-                numero_colegiatura: `CMP-${getRandomInt(10000, 99999)}`,
-                rne: `RNE-${getRandomInt(10000, 99999)}`,
-                documento_identidad: userDoc,
-                fecha_nacimiento: '1980-01-01',
-                telefono: userPayload.phone,
-                direccion: 'Consultorio Auto'
-            };
-
-            const medResp = await medicoService.createMedico(medicoPayload);
-            let newId = null;
-            if (medResp && medResp.id) newId = medResp.id;
-            else if (medResp && medResp.data && medResp.data.id) newId = medResp.data.id;
-
-            if (newId) {
-                console.log("¡Médico automático creado con éxito! ID:", newId);
-                return [newId];
-            }
-        }
-
-    } catch (e) {
-        console.error("Error crítico obteniendo/creando médicos", e);
-    }
-    return [];
-};
+// ... getDoctors ...
 
 export const generatePatients = async (count = 5) => {
     const createdIds = [];
     console.log(`Generando ${count} pacientes...`);
 
     for (let i = 0; i < count; i++) {
-        const nombre = getRandomElement(firstNames);
+        const genero = getRandomElement(['M', 'F']);
+        const nombre = genero === 'M' ? getRandomElement(maleNames) : getRandomElement(femaleNames);
         const apellido = getRandomElement(lastNames);
         const dni = getRandomInt(10000000, 99999999).toString();
         const hc = `HC-${Date.now()}-${getRandomInt(100, 999)}`;
@@ -102,7 +31,7 @@ export const generatePatients = async (count = 5) => {
                 tipo_documento: 'DNI',
                 numero_historia: hc,
                 fecha_nacimiento: '1990-01-01',
-                genero: getRandomElement(['M', 'F']),
+                genero: genero,
                 telefono: `9${getRandomInt(10000000, 99999999)}`,
                 direccion: 'Av. Test ' + getRandomInt(1, 100),
                 email: `paciente${dni}@test.com`

@@ -28,9 +28,8 @@ const medicoService = {
     // Create a new medico
     createMedico: async (medicoData) => {
         try {
-            // Note: medicoData should handle file uploads if signatures are involved (FormData needed)
-            // For now assuming JSON as per current simple implementation plan, but if files are needed this needs to change to FormData
-            const response = await axios.post(`${API_URL}/medicos`, medicoData, getConfig());
+            // Updated to match standardized route: POST /medicos/store
+            const response = await axios.post(`${API_URL}/medicos/store`, medicoData, getConfig());
             return response.data;
         } catch (error) {
             console.error('Error creating medico:', error);

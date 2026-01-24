@@ -15,13 +15,14 @@ const getConfig = () => {
 
 const patientService = {
     // Listar pacientes (paginado y filtros)
-    getPatients: async (page = 1, search = '', perPage = 10) => {
+    getPatients: async (page = 1, search = '', perPage = 10, filters = {}) => {
         try {
-            // El backend espera POST para listar (según PacienteController index)
+            // El backend espera POST para listar
             const response = await axios.post(`${API_URL}/pacientes`, {
                 page,
                 search,
-                per_page: perPage
+                per_page: perPage,
+                ...filters
             }, getConfig());
             return response.data;
         } catch (error) {
@@ -59,6 +60,17 @@ const patientService = {
             return response.data;
         } catch (error) {
             console.error('Error deleting patient:', error);
+            throw error;
+        }
+    },
+
+    // Obtener todos los pacientes activos (para selectores)
+    getActivePatients: async () => {
+        try {
+            const response = await axios.post(`${API_URL}/pacientes/activos`, {}, getConfig());
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching active patients:', error);
             throw error;
         }
     }

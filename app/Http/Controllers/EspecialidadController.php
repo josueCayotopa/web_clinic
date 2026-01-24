@@ -48,11 +48,14 @@ class EspecialidadController extends Controller
      *
      * @return AnonymousResourceCollection
      */
-    public function activas(): AnonymousResourceCollection
+    public function activas(): JsonResponse
     {
         $especialidades = $this->especialidadService->getAllActive();
 
-        return EspecialidadResource::collection($especialidades);
+        return response()->json([
+            'success' => true,
+            'data' => $especialidades,
+        ]);
     }
 
     /**

@@ -12,13 +12,13 @@ const Sidebar = ({ isOpen, user }) => {
     const role = (user?.rolName || 'Invitado').toUpperCase();
 
     const menuItems = [
-        { path: '/dashboard', label: 'Inicio', icon: <Home size={22} />, roles: ['ADMINISTRADOR', 'MEDICO', 'ATENCION', 'ADMIN'] },
+        { path: '/dashboard', label: 'Inicio', icon: <Home size={22} />, roles: ['ADMINISTRADOR', 'MEDICO', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
 
-        { section: 'GESTIÓN', roles: ['ADMINISTRADOR', 'ATENCION', 'MEDICO', 'ADMIN'] },
-        { path: '/dashboard/patients', label: 'Pacientes', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN'] },
-        { path: '/dashboard/appointments', label: 'Atenciones', icon: <Calendar size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN'] },
+        { section: 'GESTIÓN', roles: ['ADMINISTRADOR', 'ATENCION', 'MEDICO', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
+        { path: '/dashboard/patients', label: 'Pacientes', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
+        { path: '/dashboard/appointments', label: 'Atenciones', icon: <Calendar size={22} />, roles: ['ADMINISTRADOR', 'ATENCION', 'ADMIN', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
         { path: '/dashboard/appointments', label: 'Mis Atenciones', icon: <Calendar size={22} />, roles: ['MEDICO'] },
-        { path: '/dashboard/medicos', label: 'Médicos', icon: <Stethoscope size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
+        { path: '/dashboard/medicos', label: 'Médicos', icon: <Stethoscope size={22} />, roles: ['ADMINISTRADOR', 'ADMIN', 'ATENCION', 'ATENCIÓN AL CLIENTE', 'ATENCION AL CLIENTE'] },
         { path: '/dashboard/atencion', label: 'Atención al Cliente', icon: <Users size={22} />, roles: ['ADMINISTRADOR', 'ADMIN'] },
 
         { section: 'ADMINISTRACIÓN', roles: ['ADMINISTRADOR', 'ADMIN'] },

@@ -29,22 +29,28 @@ const Medicos = () => {
     };
     const [formData, setFormData] = useState(initialFormState);
 
+    const [usersList, setUsersList] = useState([]); // Candidates for the dropdown
+
     useEffect(() => {
         fetchMedicos();
         fetchSpecialties();
+        fetchUsers(); // Fetch users to populate the dropdown
     }, []);
 
     const fetchMedicos = async () => {
         setLoading(true);
         try {
+            // Restore: Fetch Users with role Doctor (so the list is not empty)
             const response = await userService.getUsers(1, '', 100);
             if (response.status === 200 && response.data) {
                 const rawUsers = response.data;
+                // Hydrate roles (copied from Users.jsx logic)
                 const hydratedUsers = await Promise.all(rawUsers.map(async (u) => {
                     try {
                         const detail = await userService.getUser(u.id);
                         if (detail.status === 200 && detail.roles) {
-                            return { ...u, roles: detail.roles, rolName: detail.roles.map(r => r.name).join(', ') };
+                            const roleNames = detail.roles.map(r => r.name).join(', ');
+                            return { ...u, roles: detail.roles, rolName: roleNames };
                         }
                         return u;
                     } catch (e) {
@@ -53,9 +59,11 @@ const Medicos = () => {
                 }));
 
                 const doctors = hydratedUsers.filter(user => {
-                    const hasRoleID = Array.isArray(user.roles) && user.roles.some(r => r.id == 2 || r.name?.toLowerCase().includes('doctor'));
-                    const hasRoleName = user.rolName?.toLowerCase().includes('doctor');
-                    return hasRoleID || hasRoleName;
+                    const roles = user.roles || [];
+                    const hasRoleID = roles.some(r => r.id == 2);
+                    const hasRoleName = roles.some(r => r.name?.toLowerCase().includes('doctor') || r.name?.toLowerCase().includes('medico'));
+                    const hasRolNameStr = user.rolName?.toLowerCase().includes('doctor') || user.rolName?.toLowerCase().includes('medico');
+                    return hasRoleID || hasRoleName || hasRolNameStr;
                 });
                 setMedicos(doctors);
             } else {
@@ -69,11 +77,31 @@ const Medicos = () => {
         }
     };
 
+    const fetchUsers = async () => {
+        try {
+            // Fetch all users to allow selection. Optimally filter by role 'Doctor' if possible.
+            const response = await userService.getUsers(1, '', 100);
+            if (response.data) {
+                // Flatten if paginated
+                const users = response.data.data || response.data;
+                setUsersList(users);
+            }
+        } catch (e) {
+            console.error("Error loading users", e);
+        }
+    };
+
     const fetchSpecialties = async () => {
         try {
             const response = await specialtyService.getActiveSpecialties();
+            // Handle both { success: true, data: [...] } AND { data: [...] } (Resource Collection)
             if (response.success && response.data) {
                 setSpecialties(response.data);
+            } else if (Array.isArray(response.data)) {
+                // Laravel Resource Collection default
+                setSpecialties(response.data);
+            } else if (Array.isArray(response)) {
+                setSpecialties(response);
             }
         } catch (error) {
             console.error('Error loading specialties', error);
@@ -163,6 +191,48 @@ const Medicos = () => {
         }
     };
 
+    const handleInitSpecialties = async () => {
+        const defaults = [
+            'Medicina General', 'Cardiología', 'Pediatría', 'Ginecología',
+            'Dermatología', 'Traumatología', 'Neurología', 'Oftalmología'
+        ];
+
+        const confirm = await Swal.fire({
+            title: '¿Cargar Especialidades?',
+            text: 'Se crearán las especialidades básicas si no existen.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, cargar'
+        });
+
+        if (confirm.isConfirmed) {
+            setLoading(true);
+            try {
+                for (const name of defaults) {
+                    // Simple check to avoid duplicates if possible, or just try create and ignore error
+                    // Since we don't have a check API handy, we'll try to create. 
+                    // Backend validation usually handles duplicates if 'nombre' is unique.
+                    try {
+                        await specialtyService.createSpecialty({
+                            nombre: name,
+                            descripcion: `Especialidad de ${name}`,
+                            status: 1
+                        });
+                    } catch (e) {
+                        // Ignore if exists or error
+                        console.warn(`Could not create ${name}`, e);
+                    }
+                }
+                Swal.fire('Proceso Completado', 'Se han cargado las especialidades.', 'success');
+                fetchSpecialties(); // Refresh list
+            } catch (e) {
+                Swal.fire('Error', 'Hubo un problema al cargar datos.', 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+    };
+
     return (
         <div className="patients-container">
             <div className="page-header">
@@ -170,9 +240,14 @@ const Medicos = () => {
                     <h2 className="page-title">Personal Médico</h2>
                     <p className="page-subtitle">Gestión de doctores, especialidades y colegiaturas</p>
                 </div>
-                <button className="btn-create" onClick={() => handleOpenModal(null)}>
-                    <UserPlus size={18} style={{ marginRight: 8 }} /> Nuevo Médico
-                </button>
+                <div style={{ display: 'flex', gap: '10px' }}>
+                    <button className="btn-secondary" onClick={handleInitSpecialties} title="Cargar datos de prueba">
+                        <Award size={18} style={{ marginRight: 8 }} /> Cargar Especialidades
+                    </button>
+                    <button className="btn-create" onClick={() => handleOpenModal(null)}>
+                        <UserPlus size={18} style={{ marginRight: 8 }} /> Nuevo Médico
+                    </button>
+                </div>
             </div>
 
             <div className="table-container fade-in">
@@ -193,12 +268,14 @@ const Medicos = () => {
                         <tbody>
                             {medicos.length > 0 ? medicos.map((medico) => (
                                 <tr key={medico.id}>
-                                    <td className="font-bold">{medico.name}</td>
+                                    <td className="font-bold">{medico.user?.name || medico.name || medico.nombres_apellidos}</td>
                                     <td>
-                                        <span className="role-tag" style={{ background: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE' }}>Doctor</span>
+                                        <span className="role-tag" style={{ background: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE' }}>
+                                            {medico.especialidad?.nombre || 'General'}
+                                        </span>
                                     </td>
-                                    <td>{medico.email}</td>
-                                    <td>{medico.phone || '-'}</td>
+                                    <td>{medico.user?.email || medico.email}</td>
+                                    <td>{medico.telefono || medico.phone || '-'}</td>
                                     <td>
                                         <span className={`status-badge ${medico.status == 1 ? 'active' : 'inactive'}`}>
                                             {medico.status == 1 ? 'Activo' : 'Inactivo'}
@@ -242,8 +319,9 @@ const Medicos = () => {
                                     <label>Usuario del Sistema *</label>
                                     <select name="user_id" value={formData.user_id} onChange={handleChange} disabled={isEditing}>
                                         <option value="">Seleccione Usuario...</option>
-                                        {/* In real scenario, populate this list */}
-                                        <option value={formData.user_id}>{formData.id ? 'Usuario Actual' : 'Usuario Demo'}</option>
+                                        {usersList.map(u => (
+                                            <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
+                                        ))}
                                     </select>
                                 </div>
                                 <div className="form-group">

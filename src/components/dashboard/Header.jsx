@@ -1,12 +1,11 @@
-import React from 'react';
-import './Header.css';
+import { LogOut, Menu } from 'lucide-react';
 
 const Header = ({ user, toggleSidebar, onLogout }) => {
     return (
         <header className="dashboard-header">
             <div className="header-left">
                 <button className="menu-toggle" onClick={toggleSidebar}>
-                    ☰
+                    <Menu size={24} />
                 </button>
                 <h2 className="header-title">Clínica Dr. Ivan Pareja</h2>
             </div>
@@ -20,7 +19,7 @@ const Header = ({ user, toggleSidebar, onLogout }) => {
                     </div>
                 </div>
                 <button onClick={onLogout} className="btn-logout" title="Cerrar Sesión">
-                    ⏻
+                    <LogOut size={20} />
                 </button>
             </div>
         </header>
